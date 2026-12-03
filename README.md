@@ -48,4 +48,4 @@ L’API locale est accessible à `/api/itineraire`. Les paramètres sont `demand
 
 ## Documents de soutenance
 
-Les trois livrables sont la [présentation](docs/Presentation_CampusBot.pptx), le [rapport](docs/Rapport_CampusBot.pdf) et le [guide de contribution](docs/Guide_Equipe_CampusBot.pdf). La [répartition](docs/Repartition_CampusBot.md) précise les interventions.
+La [répartition](docs/Repartition_CampusBot.md) précise les interventions.
