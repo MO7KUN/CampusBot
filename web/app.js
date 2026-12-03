@@ -134,13 +134,18 @@ function play(){
   }frame(begin);
 }
 el('play').onclick=play;
+async function chargerTrajet(args) {
+  if (typeof trajetStatique === 'function') return trajetStatique(args);
+  const response = await fetch('/api/itineraire?' + args);
+  if (!response.ok) throw Error();
+  return response.json();
+}
 async function calculate(){
   const current=++version, goal=el('goal').value||'laboratoire_imprimante';
   const args=new URLSearchParams({depart:el('start').value||'Accueil',passage_ferme:+el('closed').checked,imprimante_retiree:+el('removed').checked});
   if(goal.startsWith('lieu/'))args.set('destination',goal.slice(5));else args.set('demande',goal);
   try{
-    const response=await fetch('/api/itineraire?'+args);if(!response.ok)throw Error();
-    const next=await response.json();if(current!==version)return;
+    const next=await chargerTrajet(args);if(current!==version)return;
     const first=!places;data=next;places=Object.fromEntries(data.lieux.map(p=>[p.id,p]));
     if(first){setup();home();}
     el('title').textContent=data.destination?places[data.destination].nom:'Aucun trajet';
