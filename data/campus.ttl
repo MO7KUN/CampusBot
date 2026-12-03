@@ -1,0 +1,54 @@
+@prefix : <https://exemple.org/campus/> .
+
+:Accueil a :Lieu .
+:CarrefourOuest a :Lieu .
+:CarrefourEst a :Lieu .
+:LabA a :Laboratoire ; :appartientA :DepartementInformatique ; :contient :Imprimante1 .
+:LabB a :Laboratoire ; :appartientA :DepartementInformatique .
+:Bibliotheque a :Lieu .
+:Scolarite a :ServiceAdministratif .
+:SalleCours a :Salle .
+:Sanitaires a :Lieu .
+:Imprimante1 a :Imprimante .
+:DepartementInformatique a :Departement .
+:CampusBot a :Robot ; :positionActuelle :Accueil .
+
+:Cafe a :Lieu .
+:Restaurant a :Lieu .
+:Jardin a :Lieu .
+:Agora a :Lieu .
+:Infirmerie a :Lieu .
+:Gymnase a :Lieu .
+:Stade a :Lieu .
+:Maison a :Lieu .
+:Revision a :Lieu .
+:Amphi a :Lieu .
+:Parking a :Lieu .
+:Bus a :Lieu .
+:Velos a :Lieu .
+:Parvis a :Lieu .
+:Residence a :Lieu .
+:repas a :Service .
+:Restaurant :proposeService :repas .
+:Cafe :proposeService :repas .
+
+:revision a :Service .
+:Bibliotheque :proposeService :revision .
+:Revision :proposeService :revision .
+
+:soins a :Service .
+:Infirmerie :proposeService :soins .
+
+:sport a :Service .
+:Gymnase :proposeService :sport .
+:Stade :proposeService :sport .
+
+:transport a :Service .
+:Bus :proposeService :transport .
+:Velos :proposeService :transport .
+
+:conference a :Service .
+:Amphi :proposeService :conference .
+
+:logement a :Service .
+:Residence :proposeService :logement .

@@ -1,0 +1,20 @@
+@prefix : <https://exemple.org/campus/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+: a owl:Ontology .
+:Lieu a owl:Class .
+:Salle a owl:Class ; rdfs:subClassOf :Lieu .
+:Laboratoire a owl:Class ; rdfs:subClassOf :Salle .
+:ServiceAdministratif a owl:Class ; rdfs:subClassOf :Lieu .
+:Equipement a owl:Class .
+:Imprimante a owl:Class ; rdfs:subClassOf :Equipement .
+:Departement a owl:Class .
+:Robot a owl:Class .
+:contient a owl:ObjectProperty ; rdfs:domain :Lieu ; rdfs:range :Equipement .
+:appartientA a owl:ObjectProperty ; rdfs:domain :Lieu ; rdfs:range :Departement .
+:connecteA a owl:SymmetricProperty ; rdfs:domain :Lieu ; rdfs:range :Lieu .
+:positionActuelle a owl:ObjectProperty ; rdfs:domain :Robot ; rdfs:range :Lieu .
+
+:Service a owl:Class .
+:proposeService a owl:ObjectProperty ; rdfs:domain :Lieu ; rdfs:range :Service .

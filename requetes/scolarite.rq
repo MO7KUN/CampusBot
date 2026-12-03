@@ -1,0 +1,6 @@
+PREFIX : <https://exemple.org/campus/>
+SELECT DISTINCT ?lieu WHERE {
+  ?lieu a :ServiceAdministratif .
+  FILTER (?lieu = :Scolarite)
+}
+ORDER BY ?lieu

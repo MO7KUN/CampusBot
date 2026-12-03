@@ -1,0 +1,6 @@
+PREFIX : <https://exemple.org/campus/>
+SELECT DISTINCT ?lieu WHERE {
+  ?lieu :contient ?equipement .
+  ?equipement a :Imprimante .
+}
+ORDER BY ?lieu

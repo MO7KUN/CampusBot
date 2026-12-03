@@ -1,0 +1,334 @@
+{
+  "lieux": [
+    {
+      "id": "Accueil",
+      "nom": "Accueil",
+      "x": 390,
+      "y": 490,
+      "categorie": "Services"
+    },
+    {
+      "id": "CarrefourOuest",
+      "nom": "Carrefour ouest",
+      "x": 540,
+      "y": 450,
+      "categorie": "Passages"
+    },
+    {
+      "id": "CarrefourEst",
+      "nom": "Carrefour est",
+      "x": 780,
+      "y": 450,
+      "categorie": "Passages"
+    },
+    {
+      "id": "LabA",
+      "nom": "Laboratoire A",
+      "x": 830,
+      "y": 325,
+      "categorie": "Études"
+    },
+    {
+      "id": "LabB",
+      "nom": "Laboratoire B",
+      "x": 440,
+      "y": 335,
+      "categorie": "Études"
+    },
+    {
+      "id": "Bibliotheque",
+      "nom": "Bibliothèque",
+      "x": 625,
+      "y": 285,
+      "categorie": "Études"
+    },
+    {
+      "id": "Scolarite",
+      "nom": "Scolarité",
+      "x": 955,
+      "y": 465,
+      "categorie": "Services"
+    },
+    {
+      "id": "SalleCours",
+      "nom": "Salle de cours",
+      "x": 880,
+      "y": 565,
+      "categorie": "Études"
+    },
+    {
+      "id": "Sanitaires",
+      "nom": "Sanitaires",
+      "x": 680,
+      "y": 560,
+      "categorie": "Services"
+    },
+    {
+      "id": "Cafe",
+      "nom": "Café des jardins",
+      "x": 485,
+      "y": 190,
+      "categorie": "Restauration"
+    },
+    {
+      "id": "Restaurant",
+      "nom": "Restaurant universitaire",
+      "x": 255,
+      "y": 310,
+      "categorie": "Restauration"
+    },
+    {
+      "id": "Jardin",
+      "nom": "Jardin botanique",
+      "x": 200,
+      "y": 140,
+      "categorie": "Loisirs"
+    },
+    {
+      "id": "Agora",
+      "nom": "Place de l’Agora",
+      "x": 370,
+      "y": 180,
+      "categorie": "Passages"
+    },
+    {
+      "id": "Infirmerie",
+      "nom": "Infirmerie",
+      "x": 234,
+      "y": 540,
+      "categorie": "Services"
+    },
+    {
+      "id": "Gymnase",
+      "nom": "Gymnase",
+      "x": 330,
+      "y": 720,
+      "categorie": "Loisirs"
+    },
+    {
+      "id": "Stade",
+      "nom": "Stade universitaire",
+      "x": 135,
+      "y": 690,
+      "categorie": "Loisirs"
+    },
+    {
+      "id": "Maison",
+      "nom": "Maison des étudiants",
+      "x": 525,
+      "y": 680,
+      "categorie": "Services"
+    },
+    {
+      "id": "Revision",
+      "nom": "Salle de révision",
+      "x": 710,
+      "y": 720,
+      "categorie": "Études"
+    },
+    {
+      "id": "Amphi",
+      "nom": "Amphithéâtre Atlas",
+      "x": 1025,
+      "y": 225,
+      "categorie": "Études"
+    },
+    {
+      "id": "Parking",
+      "nom": "Parking est",
+      "x": 1130,
+      "y": 455,
+      "categorie": "Transport"
+    },
+    {
+      "id": "Bus",
+      "nom": "Arrêt de bus",
+      "x": 1120,
+      "y": 640,
+      "categorie": "Transport"
+    },
+    {
+      "id": "Velos",
+      "nom": "Station vélo",
+      "x": 915,
+      "y": 735,
+      "categorie": "Transport"
+    },
+    {
+      "id": "Parvis",
+      "nom": "Parvis des sciences",
+      "x": 815,
+      "y": 135,
+      "categorie": "Passages"
+    },
+    {
+      "id": "Residence",
+      "nom": "Résidence étudiante",
+      "x": 585,
+      "y": 100,
+      "categorie": "Services"
+    }
+  ],
+  "passages": [
+    {
+      "de": "Accueil",
+      "vers": "CarrefourOuest",
+      "distance_m": 10
+    },
+    {
+      "de": "CarrefourOuest",
+      "vers": "LabB",
+      "distance_m": 6
+    },
+    {
+      "de": "CarrefourOuest",
+      "vers": "CarrefourEst",
+      "distance_m": 12
+    },
+    {
+      "de": "CarrefourOuest",
+      "vers": "Bibliotheque",
+      "distance_m": 8
+    },
+    {
+      "de": "Bibliotheque",
+      "vers": "CarrefourEst",
+      "distance_m": 16
+    },
+    {
+      "de": "CarrefourEst",
+      "vers": "LabA",
+      "distance_m": 5
+    },
+    {
+      "de": "CarrefourEst",
+      "vers": "Scolarite",
+      "distance_m": 7
+    },
+    {
+      "de": "CarrefourEst",
+      "vers": "SalleCours",
+      "distance_m": 9
+    },
+    {
+      "de": "CarrefourEst",
+      "vers": "Sanitaires",
+      "distance_m": 4
+    },
+    {
+      "de": "Accueil",
+      "vers": "Infirmerie",
+      "distance_m": 23
+    },
+    {
+      "de": "Accueil",
+      "vers": "Restaurant",
+      "distance_m": 35
+    },
+    {
+      "de": "Restaurant",
+      "vers": "Agora",
+      "distance_m": 22
+    },
+    {
+      "de": "Agora",
+      "vers": "Jardin",
+      "distance_m": 20
+    },
+    {
+      "de": "Agora",
+      "vers": "Cafe",
+      "distance_m": 14
+    },
+    {
+      "de": "Cafe",
+      "vers": "Bibliotheque",
+      "distance_m": 19
+    },
+    {
+      "de": "Cafe",
+      "vers": "Residence",
+      "distance_m": 17
+    },
+    {
+      "de": "Residence",
+      "vers": "Parvis",
+      "distance_m": 34
+    },
+    {
+      "de": "Parvis",
+      "vers": "LabA",
+      "distance_m": 28
+    },
+    {
+      "de": "Parvis",
+      "vers": "Amphi",
+      "distance_m": 31
+    },
+    {
+      "de": "Amphi",
+      "vers": "Scolarite",
+      "distance_m": 35
+    },
+    {
+      "de": "Scolarite",
+      "vers": "Parking",
+      "distance_m": 25
+    },
+    {
+      "de": "Parking",
+      "vers": "Bus",
+      "distance_m": 28
+    },
+    {
+      "de": "Bus",
+      "vers": "Velos",
+      "distance_m": 33
+    },
+    {
+      "de": "Velos",
+      "vers": "SalleCours",
+      "distance_m": 24
+    },
+    {
+      "de": "Velos",
+      "vers": "Revision",
+      "distance_m": 30
+    },
+    {
+      "de": "Revision",
+      "vers": "Maison",
+      "distance_m": 28
+    },
+    {
+      "de": "Maison",
+      "vers": "Sanitaires",
+      "distance_m": 23
+    },
+    {
+      "de": "Maison",
+      "vers": "Gymnase",
+      "distance_m": 29
+    },
+    {
+      "de": "Gymnase",
+      "vers": "Stade",
+      "distance_m": 27
+    },
+    {
+      "de": "Gymnase",
+      "vers": "Infirmerie",
+      "distance_m": 25
+    },
+    {
+      "de": "Amphi",
+      "vers": "Parking",
+      "distance_m": 38
+    },
+    {
+      "de": "Restaurant",
+      "vers": "LabB",
+      "distance_m": 26
+    }
+  ]
+}

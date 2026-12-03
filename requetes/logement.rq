@@ -1,0 +1,2 @@
+PREFIX : <https://exemple.org/campus/>
+SELECT DISTINCT ?lieu WHERE { ?lieu :proposeService :logement . } ORDER BY ?lieu
