@@ -55,7 +55,7 @@ function search(){
   box.replaceChildren();if(!term||!places)return;
   const hits=Object.values(places).filter(p=>normalize(p.nom).includes(term));
   for(const p of hits){const b=document.createElement('button');b.textContent=p.nom;b.onclick=()=>choose(p.id);box.append(b);}
-  if(!hits)box.textContent='Aucun lieu trouvé.';
+  if(!hits.length)box.textContent='Aucun lieu trouvé.';
 }
 el('search').oninput=search;
 el('search').onkeydown=e=>{if(e.key==='Enter')el('matches').querySelector('button')?.click();};
@@ -122,6 +122,19 @@ function draw(){
     g.onclick=()=>choose(p.id);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(p.id);}};
   }
 }
+function cadrerTrajet() {
+  if (!data?.chemin.length) return;
+  const points = data.chemin.map(id => places[id]);
+  const xs = points.map(p => p.x), ys = points.map(p => p.y);
+  const left = Math.min(...xs), right = Math.max(...xs);
+  const top = Math.min(...ys), bottom = Math.max(...ys);
+  const ratio = map.clientWidth / Math.max(map.clientHeight, 1);
+  camera = {x: (left + right) / 2, y: (top + bottom) / 2,
+            w: Math.max(310, right - left + 190, (bottom - top + 190) * ratio)};
+  view();
+  if (matchMedia('(max-width:760px)').matches) map.scrollIntoView({block: 'center'});
+}
+el('fit').onclick = cadrerTrajet;
 function play(){
   draw();const path=data.chemin.map(id=>places[id]);if(path.length<2)return;
   const dot=svg(map,'circle',{r:8,fill:'#2A3A55',stroke:'#F5EFED','stroke-width':3});
@@ -151,9 +164,15 @@ async function calculate(){
     el('title').textContent=data.destination?places[data.destination].nom:'Aucun trajet';
     el('distance').textContent=data.distance_m===null?'':data.distance_m+' m';
     el('reason').textContent=data.message;el('steps').replaceChildren();
-    for(const id of data.chemin){const li=document.createElement('li');li.textContent=places[id].nom;el('steps').append(li);}
-    el('play').disabled=data.chemin.length<2;draw();
-  }catch(error){if(current===version){el('title').textContent='Service indisponible';el('reason').textContent='Vérifiez le serveur puis actualisez la page.';el('distance').textContent='';el('steps').replaceChildren();map.replaceChildren();el('play').disabled=true;}}
+    for(const id of data.chemin){const li=document.createElement('li');li.textContent=places[id].nom;
+      const index=el('steps').children.length;
+      if(index>0){
+        const previous=data.chemin[index-1];
+        const passage=data.passages.find(p=>(p.de===previous&&p.vers===id)||(p.de===id&&p.vers===previous));
+        if(passage){const length=document.createElement('small');length.textContent=passage.distance_m+' m';li.append(length);}
+      }el('steps').append(li);}
+    el('fit').disabled=!data.chemin.length;el('play').disabled=data.chemin.length<2;draw();
+  }catch(error){if(current===version){el('title').textContent='Service indisponible';el('reason').textContent='Vérifiez le serveur puis actualisez la page.';el('distance').textContent='';el('steps').replaceChildren();map.replaceChildren();el('fit').disabled=true;el('play').disabled=true;}}
 }
 for(const id of ['start','goal','closed','removed'])el(id).onchange=calculate;
 calculate();
