@@ -6,13 +6,13 @@ Ce plan attribue à chaque membre une partie du projet, du rapport et de la sout
 |---|---|---|---|
 | Mohamed Laaribi | Cadrage, plan de l’étage et cohérence des identifiants | Besoin, périmètre et carte | 1 à 3 |
 | Achraf Elmzougui | Ontologie OWL, données Turtle et requêtes SPARQL | Modèle de connaissances et sélection | 4 à 5 |
-| Naita Arrguibi | Calcul des trajets et intégration de l’API Python | Algorithme et intégration | 6 à 7 |
+| Naita Arrgaibi | Calcul des trajets et intégration de l’API Python | Algorithme et intégration | 6 à 7 |
 | Hiba Sarhri | Interface 2D, préparation des scénarios et validation | Résultats, limites et conclusion | 8 à 10 |
 
 ## Mohamed Laaribi
 
 - Présenter l’équipe et le besoin du visiteur.
-- Expliquer le plan fictif de neuf lieux et les passages bidirectionnels.
+- Expliquer le plan fictif de 24 lieux et les passages bidirectionnels.
 - Vérifier les identifiants de `data/carte.json` avec Achraf.
 
 ## Achraf Elmzougui
@@ -21,7 +21,7 @@ Ce plan attribue à chaque membre une partie du projet, du rapport et de la sout
 - Ouvrir `data/ontologie.ttl`, `data/campus.ttl` et `requetes/laboratoire_imprimante.rq`.
 - Montrer pourquoi la requête avec imprimante retourne seulement `LabA`.
 
-## Naita Arrguibi
+## Naita Arrgaibi
 
 - Expliquer le filtrage des passages fermés et le rôle de Dijkstra dans `campusbot.py`.
 - Montrer les calculs de 27 m et 39 m. Expliquer comment l’API transmet le chemin et sa justification à l’interface.
