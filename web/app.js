@@ -15,15 +15,18 @@ function svg(parent,tag,attrs,text){
 function line(parent,a,b,attrs){
   return svg(parent,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,...attrs});
 }
+let cadrage = 'campus';
 function view(){
   const h=camera.w*map.clientHeight/Math.max(map.clientWidth,1);
   map.setAttribute('viewBox',[camera.x-camera.w/2,camera.y-h/2,camera.w,h].join(' '));
 }
 function home(){
+  cadrage = 'campus';
   camera={x:635,y:414,w:Math.max(1250,810*map.clientWidth/Math.max(1,map.clientHeight))};
   view();
 }
 function zoom(factor,ax=camera.x,ay=camera.y){
+  cadrage = 'libre';
   const w=Math.min(4000,Math.max(270,camera.w*factor));
   const ratio=w/camera.w;
   camera={x:ax+(camera.x-ax)*ratio,y:ay+(camera.y-ay)*ratio,w}; view();
@@ -42,11 +45,16 @@ map.onpointerdown=e=>{
 };
 map.onpointermove=e=>{
   if(!drag)return;
+  cadrage = 'libre';
   const scale=camera.w/map.clientWidth;
   camera.x=drag.x-(e.clientX-drag.px)*scale;camera.y=drag.y-(e.clientY-drag.py)*scale;view();
 };
 map.onpointerup=map.onpointercancel=()=>{drag=null;};
-new ResizeObserver(()=>{if(!map.hasAttribute('viewBox'))home();else view();}).observe(map.parentElement);
+new ResizeObserver(() => {
+  if (cadrage === 'campus') home();
+  else if (cadrage === 'trajet' && data?.chemin.length) cadrerTrajet(false);
+  else view();
+}).observe(map);
 function choose(id){
   el('goal').value='lieu/'+id;el('search').value='';el('matches').replaceChildren();calculate();
 }
@@ -122,19 +130,27 @@ function draw(){
     g.onclick=()=>choose(p.id);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(p.id);}};
   }
 }
-function cadrerTrajet() {
+function cadrerTrajet(defiler = true) {
   if (!data?.chemin.length) return;
   const points = data.chemin.map(id => places[id]);
   const xs = points.map(p => p.x), ys = points.map(p => p.y);
   const left = Math.min(...xs), right = Math.max(...xs);
   const top = Math.min(...ys), bottom = Math.max(...ys);
-  const ratio = map.clientWidth / Math.max(map.clientHeight, 1);
-  camera = {x: (left + right) / 2, y: (top + bottom) / 2,
-            w: Math.max(310, right - left + 190, (bottom - top + 190) * ratio)};
+  cadrage = 'trajet';
+  const width = Math.max(1, map.clientWidth), height = Math.max(1, map.clientHeight);
+  const topInset = el('filters').offsetTop + el('filters').offsetHeight + 16;
+  const bottomInset = 42;
+  const usableWidth = Math.max(1, width - 110);
+  const usableHeight = Math.max(1, height - topInset - bottomInset);
+  const scale = Math.max(270 / width, (right - left + 80) / usableWidth,
+                         (bottom - top + 65) / usableHeight);
+  camera = {x: (left + right) / 2 + 20 * scale,
+            y: (top + bottom) / 2 - (topInset - bottomInset) * scale / 2,
+            w: width * scale};
   view();
-  if (matchMedia('(max-width:760px)').matches) map.scrollIntoView({block: 'center'});
+  if (defiler && getComputedStyle(map.parentElement).order === '-1') map.scrollIntoView({block: 'center'});
 }
-el('fit').onclick = cadrerTrajet;
+el('fit').onclick = () => cadrerTrajet();
 function play(){
   draw();const path=data.chemin.map(id=>places[id]);if(path.length<2)return;
   const dot=svg(map,'circle',{r:8,fill:'#2A3A55',stroke:'#F5EFED','stroke-width':3});
@@ -161,6 +177,7 @@ async function calculate(){
     const next=await chargerTrajet(args);if(current!==version)return;
     const first=!places;data=next;places=Object.fromEntries(data.lieux.map(p=>[p.id,p]));
     if(first){setup();home();}
+    if(data.chemin.length && (cadrage === 'trajet' || (first && map.clientWidth < 580))) cadrerTrajet(false);
     el('title').textContent=data.destination?places[data.destination].nom:'Aucun trajet';
     el('distance').textContent=data.distance_m===null?'':data.distance_m+' m';
     el('reason').textContent=data.message;el('steps').replaceChildren();

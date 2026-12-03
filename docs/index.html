@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CampusBot · Plan du campus</title><style>*{box-sizing:border-box}body{margin:0;font:15px/1.45 Inter,system-ui,sans-serif;color:#365EA1;background:#F5EFED}header{height:60px;display:flex;align-items:center;gap:16px;padding:0 25px;border-bottom:1px solid #B09F99;color:#365EA1;font-weight:550}.brand{display:flex;gap:10px;align-items:center;color:#1D1F22;font-size:22px;letter-spacing:-1px;font-weight:800}.logo{display:grid;place-items:center;background:#831A2E;color:#F5EFED;border-radius:10px;width:34px;height:34px}.divider{height:20px;width:1px;background:#B09F99}main{display:grid;grid-template-columns:330px 1fr;height:calc(100dvh - 60px)}aside{padding:22px;overflow:auto;box-shadow:2px 0 12px #1D1F2219;z-index:2}.search{border:1px solid #B09F99;border-radius:24px;display:flex;align-items:center;padding:5px 14px;gap:8px}.search label{font-size:24px}.search input{min-width:0;border:0;background:transparent;width:100%;font:inherit;padding:6px}.search:focus-within{outline:2px solid #2A3A55}.search input:focus{outline:0}#matches button{display:block;width:100%;text-align:left;padding:8px;background:#F5EFED;border:0;border-bottom:1px solid #F5EFED}h1{font-size:25px;letter-spacing:-1px;margin:24px 0 14px}aside>label{display:block;font-size:12px;font-weight:700;color:#2A3A55;margin:11px 0 4px}select,button{font:inherit;color:inherit}select{width:100%;border:1px solid #B09F99;border-radius:8px;padding:10px;background:#F5EFED}button,summary{cursor:pointer}details{font-size:13px;margin:14px 0 18px;color:#2A3A55}details label{display:block;margin-top:7px}.result{background:#CD9391;padding:15px 17px;border-radius:12px;color:#3B0713}.result span{font-size:10px;letter-spacing:1.4px;font-weight:800}.result h2{font-size:21px;margin:3px 0}.result b{font-size:15px}#reason{font-size:13px;color:#2A3A55}ol{padding:0;list-style:none}li{position:relative;border-left:2px solid #B09F99;margin-left:6px;padding:0 0 10px 18px;font-size:13px}li:before{content:'';position:absolute;left:-5px;top:5px;border-radius:100%;width:8px;height:8px;background:#2A3A55}li:last-child{border-color:transparent}#play{background:#831A2E;color:#F5EFED;border:0;border-radius:9px;padding:10px 15px}#play:disabled{opacity:.45}.map-area{position:relative;min-width:0;overflow:hidden;background:#F5EFED}#map{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#map:active{cursor:grabbing}#filters{position:absolute;z-index:1;top:15px;left:15px;right:12px;display:flex;gap:6px;overflow:auto;scrollbar-width:thin;pointer-events:none}#filters button,.controls button{pointer-events:auto;background:#F5EFED;border:1px solid #B09F99;box-shadow:0 2px 5px #1D1F2220;border-radius:18px;padding:6px 11px;font-size:12px;white-space:nowrap}#filters button[aria-pressed=true]{background:#2A3A55;color:#F5EFED}.controls{position:absolute;right:16px;bottom:38px;display:grid;gap:3px}.controls button{font-size:22px;border-radius:8px;width:39px;height:39px;padding:0}.credit{position:absolute;bottom:5px;right:7px;font-size:10px;background:#F5EFEDcd;padding:2px 6px;color:#2A3A55}.poi{cursor:pointer}.poi text{paint-order:stroke;stroke:#F5EFED;stroke-width:3;stroke-linejoin:round;font:600 13px system-ui}.poi:focus{outline:2px solid #365EA1}button:focus-visible,select:focus-visible{outline:3px solid #365EA1}
-@media(max-width:760px){header{height:48px;padding:0 16px}main{display:flex;flex-direction:column;height:auto}.map-area{order:-1;height:52dvh;min-height:280px}aside{overflow:visible;padding:16px}#filters{top:8px;left:8px}.controls{bottom:22px;right:8px}h1{margin:14px 0 8px}}
+
 
 /* Surfaces de verre au-dessus du plan et du fond bicolore. */
 :root {
@@ -31,14 +31,8 @@ aside { border-radius: 20px; margin: 12px 0 12px 12px; }
 #filters button[aria-pressed=true], #play { background: #2a3a55; color: #f5efed; }
 #reason, details, aside > label { color: #2a3a55; }
 .credit { color: #1d1f22; border-radius: 6px; }
-@media (min-width: 761px) {
-  .map-area { margin-left: -26px; }
-  #filters { left: 42px; }
-}
-@media (max-width: 760px) {
-  aside { margin: -12px 8px 12px; position: relative; }
-  .credit { bottom: 16px; }
-}
+
+
 @media (prefers-reduced-transparency: reduce) {
   header, aside, #filters button, .controls button, .credit {
     background: #f5efed;
@@ -75,13 +69,51 @@ aside > label[for=goal]::before { background: #831a2e; border-radius: 50% 50% 0;
 #fit:disabled { opacity: .5; }
 .controls button { height: 44px; width: 44px; }
 .poi:hover text, .poi:focus text { font-weight: 850; }
+
+
+/* Le corps réserve la hauteur réelle de l’en-tête avant de répartir la carte. */
+body { min-height: 100vh; min-height: 100dvh; }
+header, main, aside, .lieux-search, .search, .result > * { min-width: 0; }
+header { height: auto; min-height: 60px; flex-wrap: wrap; padding-block: 6px; }
+main { height: auto; }
+aside { overflow-wrap: anywhere; padding: clamp(14px, 1.7vw, 26px); }
+.result { grid-template-columns: minmax(0, 1fr) auto; }
+select, .search input { font-size: 16px; }
+#filters { pointer-events: auto; touch-action: pan-x; }
+#filters button, .actions button, select, #matches button { min-height: 44px; }
+#steps li { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }
+#steps small { flex: none; }
+.lieux-search { max-width: 100%; }
+
+@media (min-width: 761px), (min-width: 580px) and (max-height: 520px) and (orientation: landscape) {
+  body { height: 100vh; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
+  main { min-height: 0; grid-template-columns: clamp(245px, 30vw, 390px) minmax(0, 1fr); }
+  aside { min-height: 0; margin: 10px 0 10px 10px; overflow: auto; }
+}
 @media (max-width: 760px) {
-  header { height: 60px; padding-inline: 12px; gap: 9px; }
-  header > .divider, header > span { display: none; }
-  .brand { font-size: 18px; gap: 5px; }
-  .lieux-search { width: auto; flex: 1; min-width: 0; }
-  .search { padding: 2px 8px; }
-  #filters button { min-height: 38px; }
+  header { padding-inline: 12px; gap: 10px; }
+  header > span { display: none; }
+  .brand { font-size: 18px; }
+  .lieux-search { width: auto; flex: 1 1 150px; }
+  .search { padding: 2px 7px; }
+}
+@media (max-width: 760px) and (orientation: portrait),
+       (max-width: 579px),
+       (max-width: 760px) and (min-height: 521px) {
+  main { display: flex; flex-direction: column; }
+  .map-area { order: -1; height: clamp(255px, 48vh, 560px); height: clamp(255px, 48dvh, 560px); }
+  aside { margin: -8px 8px 12px; position: relative; overflow: visible; }
+  .actions > button { flex: 1 1 135px; }
+  .credit { bottom: 12px; }
+}
+@media (max-width: 420px) {
+  header { gap: 5px; padding-block: 8px; }
+  .lieux-search { flex-basis: 100%; }
+  #filters { inset-inline: 6px; top: 6px; }
+}
+@media (max-height: 520px) {
+  .controls { bottom: 22px; right: 8px; display: flex; }
+  #filters { top: 5px; }
 }
 </style></head><body>
 <header><div class="brand"><span class="logo">◈</span>CampusBot</div><span class="divider"></span><span>Plan du campus</span><div class="lieux-search"><div class="search"><label for="search">⚲</label><input id="search" type="search" placeholder="Rechercher un lieu…" aria-label="Rechercher un lieu"></div><div id="matches"></div></div></header>
@@ -128,15 +160,18 @@ function svg(parent,tag,attrs,text){
 function line(parent,a,b,attrs){
   return svg(parent,'line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,...attrs});
 }
+let cadrage = 'campus';
 function view(){
   const h=camera.w*map.clientHeight/Math.max(map.clientWidth,1);
   map.setAttribute('viewBox',[camera.x-camera.w/2,camera.y-h/2,camera.w,h].join(' '));
 }
 function home(){
+  cadrage = 'campus';
   camera={x:635,y:414,w:Math.max(1250,810*map.clientWidth/Math.max(1,map.clientHeight))};
   view();
 }
 function zoom(factor,ax=camera.x,ay=camera.y){
+  cadrage = 'libre';
   const w=Math.min(4000,Math.max(270,camera.w*factor));
   const ratio=w/camera.w;
   camera={x:ax+(camera.x-ax)*ratio,y:ay+(camera.y-ay)*ratio,w}; view();
@@ -155,11 +190,16 @@ map.onpointerdown=e=>{
 };
 map.onpointermove=e=>{
   if(!drag)return;
+  cadrage = 'libre';
   const scale=camera.w/map.clientWidth;
   camera.x=drag.x-(e.clientX-drag.px)*scale;camera.y=drag.y-(e.clientY-drag.py)*scale;view();
 };
 map.onpointerup=map.onpointercancel=()=>{drag=null;};
-new ResizeObserver(()=>{if(!map.hasAttribute('viewBox'))home();else view();}).observe(map.parentElement);
+new ResizeObserver(() => {
+  if (cadrage === 'campus') home();
+  else if (cadrage === 'trajet' && data?.chemin.length) cadrerTrajet(false);
+  else view();
+}).observe(map);
 function choose(id){
   el('goal').value='lieu/'+id;el('search').value='';el('matches').replaceChildren();calculate();
 }
@@ -235,19 +275,27 @@ function draw(){
     g.onclick=()=>choose(p.id);g.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();choose(p.id);}};
   }
 }
-function cadrerTrajet() {
+function cadrerTrajet(defiler = true) {
   if (!data?.chemin.length) return;
   const points = data.chemin.map(id => places[id]);
   const xs = points.map(p => p.x), ys = points.map(p => p.y);
   const left = Math.min(...xs), right = Math.max(...xs);
   const top = Math.min(...ys), bottom = Math.max(...ys);
-  const ratio = map.clientWidth / Math.max(map.clientHeight, 1);
-  camera = {x: (left + right) / 2, y: (top + bottom) / 2,
-            w: Math.max(310, right - left + 190, (bottom - top + 190) * ratio)};
+  cadrage = 'trajet';
+  const width = Math.max(1, map.clientWidth), height = Math.max(1, map.clientHeight);
+  const topInset = el('filters').offsetTop + el('filters').offsetHeight + 16;
+  const bottomInset = 42;
+  const usableWidth = Math.max(1, width - 110);
+  const usableHeight = Math.max(1, height - topInset - bottomInset);
+  const scale = Math.max(270 / width, (right - left + 80) / usableWidth,
+                         (bottom - top + 65) / usableHeight);
+  camera = {x: (left + right) / 2 + 20 * scale,
+            y: (top + bottom) / 2 - (topInset - bottomInset) * scale / 2,
+            w: width * scale};
   view();
-  if (matchMedia('(max-width:760px)').matches) map.scrollIntoView({block: 'center'});
+  if (defiler && getComputedStyle(map.parentElement).order === '-1') map.scrollIntoView({block: 'center'});
 }
-el('fit').onclick = cadrerTrajet;
+el('fit').onclick = () => cadrerTrajet();
 function play(){
   draw();const path=data.chemin.map(id=>places[id]);if(path.length<2)return;
   const dot=svg(map,'circle',{r:8,fill:'#2A3A55',stroke:'#F5EFED','stroke-width':3});
@@ -274,6 +322,7 @@ async function calculate(){
     const next=await chargerTrajet(args);if(current!==version)return;
     const first=!places;data=next;places=Object.fromEntries(data.lieux.map(p=>[p.id,p]));
     if(first){setup();home();}
+    if(data.chemin.length && (cadrage === 'trajet' || (first && map.clientWidth < 580))) cadrerTrajet(false);
     el('title').textContent=data.destination?places[data.destination].nom:'Aucun trajet';
     el('distance').textContent=data.distance_m===null?'':data.distance_m+' m';
     el('reason').textContent=data.message;el('steps').replaceChildren();
