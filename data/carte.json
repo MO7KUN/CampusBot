@@ -7,64 +7,459 @@
     "edges_count": 32
   },
   "noeuds": [
-    { "id": "universite",          "nom": "Universite Ibn Tofail (reference)",               "x": 0, "y": 3 },
-    { "id": "doctorat",            "nom": "Centre d'Etudes Doctorales",                     "x": 1, "y": 3 },
-    { "id": "ensa_admin",          "nom": "Administration ENSA",                            "x": 2, "y": 3 },
-    { "id": "fshs",                "nom": "Faculte des Sciences Humaines et Sociales",      "x": 3, "y": 3 },
-    { "id": "lettres",             "nom": "Faculte des Lettres et Sciences Humaines",       "x": 4, "y": 3 },
-    { "id": "lab_langues",         "nom": "Laboratoire Langue et Societe",                  "x": 5, "y": 3 },
-    { "id": "lab_litterature",     "nom": "Laboratoire Litterature, Arts et Ingenierie Pedagogique", "x": 5, "y": 2 },
-    { "id": "presidence",          "nom": "Presidence de l'Universite",                     "x": 4, "y": 2 },
-    { "id": "amphi_rouge",         "nom": "Amphitheatre Rouge",                             "x": 3, "y": 2 },
-    { "id": "sciences",            "nom": "Faculte des Sciences",                           "x": 2, "y": 2 },
-    { "id": "chimie",              "nom": "Ecole Nationale Superieure de Chimie",           "x": 1, "y": 2 },
-    { "id": "formation_continue",  "nom": "Centre de Formation Continue et de Conferences", "x": 0, "y": 2 },
-    { "id": "bibliotheque",        "nom": "Bibliotheque Universitaire Centrale",            "x": 0, "y": 1 },
-    { "id": "esef",                "nom": "Ecole Superieure d'Education et de Formation",    "x": 1, "y": 1 },
-    { "id": "terrains_sport",      "nom": "Terrains de Sport Exterieurs",                   "x": 2, "y": 1 },
-    { "id": "vie_etudiante",       "nom": "Centre de Vie Etudiante",                        "x": 3, "y": 1 },
-    { "id": "metiers_sport",       "nom": "Institut des Metiers du Sport",                  "x": 4, "y": 1 },
-    { "id": "fsjp",                "nom": "Faculte des Sciences Juridiques et Politiques",  "x": 5, "y": 1 },
-    { "id": "amphi_c",             "nom": "Amphitheatre C",                                 "x": 5, "y": 0 },
-    { "id": "complexe_sport",      "nom": "Complexe Sportif",                               "x": 4, "y": 0 },
-    { "id": "feg",                 "nom": "Faculte d'Economie et de Gestion",               "x": 1, "y": 0, "distance_source": "none" },
-    { "id": "encg",                "nom": "Ecole Nationale de Commerce et de Gestion",      "x": 2, "y": 0, "distance_source": "none" },
-    { "id": "est",                 "nom": "Ecole Superieure de Technologie",                "x": 3, "y": 0, "distance_source": "none" },
-    { "id": "fmpd",                "nom": "Faculte de Medecine, Pharmacie et Dentaire",     "x": 0, "y": 0, "distance_source": "none" }
+    {
+      "id": "universite",
+      "nom": "Universite Ibn Tofail (reference)",
+      "x": 0,
+      "y": 3,
+      "lat": 34.2457,
+      "lon": -6.5888
+    },
+    {
+      "id": "doctorat",
+      "nom": "Centre d'Etudes Doctorales",
+      "x": 1,
+      "y": 3,
+      "lat": 34.2465,
+      "lon": -6.588
+    },
+    {
+      "id": "ensa_admin",
+      "nom": "Administration ENSA",
+      "x": 2,
+      "y": 3,
+      "lat": 34.2472,
+      "lon": -6.5872
+    },
+    {
+      "id": "fshs",
+      "nom": "Faculte des Sciences Humaines et Sociales",
+      "x": 3,
+      "y": 3,
+      "lat": 34.2475,
+      "lon": -6.586
+    },
+    {
+      "id": "lettres",
+      "nom": "Faculte des Lettres et Sciences Humaines",
+      "x": 4,
+      "y": 3,
+      "lat": 34.2472,
+      "lon": -6.5848
+    },
+    {
+      "id": "lab_langues",
+      "nom": "Laboratoire Langue et Societe",
+      "x": 5,
+      "y": 3,
+      "lat": 34.2468,
+      "lon": -6.5838
+    },
+    {
+      "id": "lab_litterature",
+      "nom": "Laboratoire Litterature, Arts et Ingenierie Pedagogique",
+      "x": 5,
+      "y": 2,
+      "lat": 34.2462,
+      "lon": -6.584
+    },
+    {
+      "id": "presidence",
+      "nom": "Presidence de l'Universite",
+      "x": 4,
+      "y": 2,
+      "lat": 34.2458,
+      "lon": -6.585
+    },
+    {
+      "id": "amphi_rouge",
+      "nom": "Amphitheatre Rouge",
+      "x": 3,
+      "y": 2,
+      "lat": 34.2452,
+      "lon": -6.5858
+    },
+    {
+      "id": "sciences",
+      "nom": "Faculte des Sciences",
+      "x": 2,
+      "y": 2,
+      "lat": 34.2448,
+      "lon": -6.5868
+    },
+    {
+      "id": "chimie",
+      "nom": "Ecole Nationale Superieure de Chimie",
+      "x": 1,
+      "y": 2,
+      "lat": 34.2445,
+      "lon": -6.588
+    },
+    {
+      "id": "formation_continue",
+      "nom": "Centre de Formation Continue et de Conferences",
+      "x": 0,
+      "y": 2,
+      "lat": 34.2448,
+      "lon": -6.5892
+    },
+    {
+      "id": "bibliotheque",
+      "nom": "Bibliotheque Universitaire Centrale",
+      "x": 0,
+      "y": 1,
+      "lat": 34.244,
+      "lon": -6.5895
+    },
+    {
+      "id": "esef",
+      "nom": "Ecole Superieure d'Education et de Formation",
+      "x": 1,
+      "y": 1,
+      "lat": 34.2435,
+      "lon": -6.5888
+    },
+    {
+      "id": "terrains_sport",
+      "nom": "Terrains de Sport Exterieurs",
+      "x": 2,
+      "y": 1,
+      "lat": 34.243,
+      "lon": -6.5878
+    },
+    {
+      "id": "vie_etudiante",
+      "nom": "Centre de Vie Etudiante",
+      "x": 3,
+      "y": 1,
+      "lat": 34.2428,
+      "lon": -6.5865
+    },
+    {
+      "id": "metiers_sport",
+      "nom": "Institut des Metiers du Sport",
+      "x": 4,
+      "y": 1,
+      "lat": 34.2425,
+      "lon": -6.5852
+    },
+    {
+      "id": "fsjp",
+      "nom": "Faculte des Sciences Juridiques et Politiques",
+      "x": 5,
+      "y": 1,
+      "lat": 34.2422,
+      "lon": -6.584
+    },
+    {
+      "id": "amphi_c",
+      "nom": "Amphitheatre C",
+      "x": 5,
+      "y": 0,
+      "lat": 34.2418,
+      "lon": -6.583
+    },
+    {
+      "id": "complexe_sport",
+      "nom": "Complexe Sportif",
+      "x": 4,
+      "y": 0,
+      "lat": 34.2415,
+      "lon": -6.5842
+    },
+    {
+      "id": "feg",
+      "nom": "Faculte d'Economie et de Gestion",
+      "x": 1,
+      "y": 0,
+      "distance_source": "none",
+      "lat": 34.2468,
+      "lon": -6.59
+    },
+    {
+      "id": "encg",
+      "nom": "Ecole Nationale de Commerce et de Gestion",
+      "x": 2,
+      "y": 0,
+      "distance_source": "none",
+      "lat": 34.2455,
+      "lon": -6.5908
+    },
+    {
+      "id": "est",
+      "nom": "Ecole Superieure de Technologie",
+      "x": 3,
+      "y": 0,
+      "distance_source": "none",
+      "lat": 34.2445,
+      "lon": -6.5912
+    },
+    {
+      "id": "fmpd",
+      "nom": "Faculte de Medecine, Pharmacie et Dentaire",
+      "x": 0,
+      "y": 0,
+      "distance_source": "none",
+      "lat": 34.2435,
+      "lon": -6.5918
+    }
   ],
   "passages": [
-    { "id": "r01", "de": "universite",        "vers": "doctorat",            "distance": 116.412,  "source": "routed",    "ouvert": true },
-    { "id": "r02", "de": "doctorat",          "vers": "ensa_admin",          "distance": 318.842,  "source": "routed",    "ouvert": true },
-    { "id": "r03", "de": "ensa_admin",        "vers": "fshs",                "distance": 438.492,  "source": "routed",    "ouvert": true },
-    { "id": "r04", "de": "fshs",              "vers": "lettres",             "distance": 86.318,   "source": "routed",    "ouvert": true },
-    { "id": "r05", "de": "lettres",           "vers": "lab_langues",         "distance": 185.883,  "source": "routed",    "ouvert": true },
-    { "id": "r06", "de": "lab_langues",       "vers": "lab_litterature",     "distance": 70.945,   "source": "routed",    "ouvert": true },
-    { "id": "r07", "de": "lab_litterature",   "vers": "presidence",          "distance": 256.745,  "source": "routed",    "ouvert": true },
-    { "id": "r08", "de": "presidence",        "vers": "amphi_rouge",         "distance": 260.122,  "source": "routed",    "ouvert": true },
-    { "id": "r09", "de": "amphi_rouge",       "vers": "sciences",            "distance": 250.915,  "source": "routed",    "ouvert": true },
-    { "id": "r10", "de": "sciences",          "vers": "chimie",              "distance": 265.022,  "source": "routed",    "ouvert": true },
-    { "id": "r11", "de": "chimie",            "vers": "formation_continue",  "distance": 199.444,  "source": "routed",    "ouvert": true },
-    { "id": "r12", "de": "formation_continue","vers": "bibliotheque",        "distance": 724.637,  "source": "routed",    "ouvert": true },
-    { "id": "r13", "de": "bibliotheque",      "vers": "esef",                "distance": 433.977,  "source": "routed",    "ouvert": true },
-    { "id": "r14", "de": "esef",              "vers": "terrains_sport",      "distance": 484.086,  "source": "routed",    "ouvert": true },
-    { "id": "r15", "de": "terrains_sport",    "vers": "vie_etudiante",       "distance": 120.338,  "source": "routed",    "ouvert": true },
-    { "id": "r16", "de": "vie_etudiante",     "vers": "metiers_sport",       "distance": 633.658,  "source": "routed",    "ouvert": true },
-    { "id": "r17", "de": "metiers_sport",     "vers": "fsjp",                "distance": 469.109,  "source": "routed",    "ouvert": true },
-    { "id": "r18", "de": "fsjp",              "vers": "amphi_c",             "distance": 1501.497, "source": "routed",    "ouvert": true },
-    { "id": "r19", "de": "amphi_c",           "vers": "complexe_sport",      "distance": 1439.900, "source": "routed",    "ouvert": true },
-
-    { "id": "e01", "de": "universite",        "vers": "formation_continue",  "distance": 350,      "source": "estimated", "ouvert": true },
-    { "id": "e02", "de": "doctorat",          "vers": "sciences",            "distance": 420,      "source": "estimated", "ouvert": true },
-    { "id": "e03", "de": "ensa_admin",        "vers": "chimie",              "distance": 380,      "source": "estimated", "ouvert": true },
-    { "id": "e04", "de": "fshs",              "vers": "amphi_rouge",         "distance": 300,      "source": "estimated", "ouvert": true },
-    { "id": "e05", "de": "lettres",           "vers": "presidence",          "distance": 220,      "source": "estimated", "ouvert": true },
-    { "id": "e06", "de": "lab_langues",       "vers": "sciences",            "distance": 400,      "source": "estimated", "ouvert": true },
-    { "id": "e07", "de": "presidence",        "vers": "bibliotheque",        "distance": 600,      "source": "estimated", "ouvert": true },
-    { "id": "e08", "de": "amphi_rouge",       "vers": "esef",                "distance": 550,      "source": "estimated", "ouvert": true },
-    { "id": "e09", "de": "sciences",          "vers": "terrains_sport",      "distance": 500,      "source": "estimated", "ouvert": true },
-    { "id": "e10", "de": "bibliotheque",      "vers": "vie_etudiante",       "distance": 700,      "source": "estimated", "ouvert": true },
-    { "id": "e11", "de": "esef",              "vers": "metiers_sport",       "distance": 650,      "source": "estimated", "ouvert": true },
-    { "id": "e12", "de": "vie_etudiante",     "vers": "fsjp",                "distance": 450,      "source": "estimated", "ouvert": true },
-    { "id": "e13", "de": "metiers_sport",     "vers": "amphi_c",             "distance": 900,      "source": "estimated", "ouvert": true }
+    {
+      "id": "r01",
+      "de": "universite",
+      "vers": "doctorat",
+      "distance": 116.412,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r02",
+      "de": "doctorat",
+      "vers": "ensa_admin",
+      "distance": 318.842,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r03",
+      "de": "ensa_admin",
+      "vers": "fshs",
+      "distance": 438.492,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r04",
+      "de": "fshs",
+      "vers": "lettres",
+      "distance": 86.318,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r05",
+      "de": "lettres",
+      "vers": "lab_langues",
+      "distance": 185.883,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r06",
+      "de": "lab_langues",
+      "vers": "lab_litterature",
+      "distance": 70.945,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r07",
+      "de": "lab_litterature",
+      "vers": "presidence",
+      "distance": 256.745,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r08",
+      "de": "presidence",
+      "vers": "amphi_rouge",
+      "distance": 260.122,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r09",
+      "de": "amphi_rouge",
+      "vers": "sciences",
+      "distance": 250.915,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r10",
+      "de": "sciences",
+      "vers": "chimie",
+      "distance": 265.022,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r11",
+      "de": "chimie",
+      "vers": "formation_continue",
+      "distance": 199.444,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r12",
+      "de": "formation_continue",
+      "vers": "bibliotheque",
+      "distance": 724.637,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r13",
+      "de": "bibliotheque",
+      "vers": "esef",
+      "distance": 433.977,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r14",
+      "de": "esef",
+      "vers": "terrains_sport",
+      "distance": 484.086,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r15",
+      "de": "terrains_sport",
+      "vers": "vie_etudiante",
+      "distance": 120.338,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r16",
+      "de": "vie_etudiante",
+      "vers": "metiers_sport",
+      "distance": 633.658,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r17",
+      "de": "metiers_sport",
+      "vers": "fsjp",
+      "distance": 469.109,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r18",
+      "de": "fsjp",
+      "vers": "amphi_c",
+      "distance": 1501.497,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "r19",
+      "de": "amphi_c",
+      "vers": "complexe_sport",
+      "distance": 1439.9,
+      "source": "routed",
+      "ouvert": true
+    },
+    {
+      "id": "e01",
+      "de": "universite",
+      "vers": "formation_continue",
+      "distance": 350,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e02",
+      "de": "doctorat",
+      "vers": "sciences",
+      "distance": 420,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e03",
+      "de": "ensa_admin",
+      "vers": "chimie",
+      "distance": 380,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e04",
+      "de": "fshs",
+      "vers": "amphi_rouge",
+      "distance": 300,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e05",
+      "de": "lettres",
+      "vers": "presidence",
+      "distance": 220,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e06",
+      "de": "lab_langues",
+      "vers": "sciences",
+      "distance": 400,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e07",
+      "de": "presidence",
+      "vers": "bibliotheque",
+      "distance": 600,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e08",
+      "de": "amphi_rouge",
+      "vers": "esef",
+      "distance": 550,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e09",
+      "de": "sciences",
+      "vers": "terrains_sport",
+      "distance": 500,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e10",
+      "de": "bibliotheque",
+      "vers": "vie_etudiante",
+      "distance": 700,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e11",
+      "de": "esef",
+      "vers": "metiers_sport",
+      "distance": 650,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e12",
+      "de": "vie_etudiante",
+      "vers": "fsjp",
+      "distance": 450,
+      "source": "estimated",
+      "ouvert": true
+    },
+    {
+      "id": "e13",
+      "de": "metiers_sport",
+      "vers": "amphi_c",
+      "distance": 900,
+      "source": "estimated",
+      "ouvert": true
+    }
   ]
 }
