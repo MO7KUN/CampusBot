@@ -1,12 +1,25 @@
 from http.server import HTTPServer, SimpleHTTPRequestHandler
-import json, pathlib, os, heapq
+import json, pathlib, os, heapq, sys
+import rdflib
 
 ROOT = pathlib.Path(__file__).parent
 WEB = ROOT / "web"
+sys.path.insert(0, str(ROOT / "data"))
+from requetes import QUERIES  # noqa: E402
 
-# ---------- Chargement de la carte ----------
+# ---------- Chargement de la carte et du graphe RDF ----------
 def load_carte():
     return json.loads((ROOT / "data" / "carte.json").read_text(encoding="utf-8"))
+
+RDF = rdflib.Graph()
+RDF.parse(str(ROOT / "data" / "ontologie.ttl"), format="turtle")
+RDF.parse(str(ROOT / "data" / "campus.ttl"), format="turtle")
+
+def candidats_pour(besoin):
+    """Retourne la liste triee des identifiants de lieux satisfaisant le besoin."""
+    if besoin not in QUERIES:
+        return []
+    return sorted(str(r[0]).split("/")[-1] for r in RDF.query(QUERIES[besoin]))
 
 def build_graph(carte, passages_fermes=None):
     """Retourne {node_id: [(voisin_id, distance), ...]} en ignorant les passages fermes."""
@@ -23,10 +36,11 @@ def build_graph(carte, passages_fermes=None):
 # ---------- Dijkstra ----------
 def dijkstra(adj, depart, candidats):
     """
-    Retourne (destination, etapes, distance, passages_utilises) ou None si
-    aucun candidat n'est atteignable.
+    Retourne (destination, etapes, distance) ou None si aucun candidat n'est atteignable.
     """
     candidats = set(candidats)
+    if not candidats or depart not in adj:
+        return None
     dist = {depart: 0.0}
     pred = {}
     pq = [(0.0, depart)]
@@ -38,12 +52,11 @@ def dijkstra(adj, depart, candidats):
             continue
         vus.add(u)
         if u in candidats:
-            # reconstruire le chemin
             etapes = [u]
             while etapes[-1] != depart:
                 etapes.append(pred[etapes[-1]])
             etapes.reverse()
-            return u, etapes, d, None
+            return u, etapes, d
         for v, w in adj.get(u, []):
             nd = d + w
             if nd < dist.get(v, float("inf")):
@@ -74,22 +87,37 @@ class Handler(SimpleHTTPRequestHandler):
             return
         n = int(self.headers.get("Content-Length", 0))
         req = json.loads(self.rfile.read(n) or b"{}")
-        # TODO Stage 2: remplacer par SPARQL via requetes.py
-        candidats = req.get("candidats", [])
+
+        besoin = req.get("besoin")
+        if besoin:
+            candidats = candidats_pour(besoin)
+        else:
+            candidats = req.get("candidats", [])
+
         depart = req.get("depart", "universite")
         fermes = req.get("passages_fermes", [])
         carte = load_carte()
         adj = build_graph(carte, fermes)
         res = dijkstra(adj, depart, candidats)
+
         if res is None:
-            resp = {"candidats": candidats, "destination": None, "etapes": [],
-                    "distance": None,
-                    "justification": "Aucun candidat atteignable depuis le depart."}
+            resp = {
+                "candidats": candidats,
+                "destination": None,
+                "etapes": [],
+                "distance": None,
+                "justification": "Aucun candidat atteignable depuis le depart.",
+            }
         else:
-            dest, etapes, d, _ = res
-            resp = {"candidats": candidats, "destination": dest,
-                    "etapes": etapes, "distance": round(d, 3),
-                    "justification": f"{dest} est le candidat le plus proche ({round(d,1)} m)."}
+            dest, etapes, d = res
+            resp = {
+                "candidats": candidats,
+                "destination": dest,
+                "etapes": etapes,
+                "distance": round(d, 3),
+                "justification": f"{dest} est le candidat le plus proche ({round(d, 1)} m).",
+            }
+
         body = json.dumps(resp).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
