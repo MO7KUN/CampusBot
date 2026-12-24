@@ -1,0 +1,228 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+\definecolor{campusred}{HTML}{8B2E3F}
+\definecolor{campusnavy}{HTML}{1F2A44}
+\definecolor{campuslight}{HTML}{F4E6E9}
+
+\titleformat{\section}{\Large\bfseries\color{campusnavy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{campusred}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{campusnavy}CampusBot --- Plan de travail}
+\fancyhead[R]{\small\color{campusnavy}Projet de Web sémantique}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\newcommand{\member}[1]{\textbf{\color{campusnavy}#1}}
+\newcommand{\share}[1]{\textbf{#1}}
+
+\title{\vspace{-1.2cm}\color{campusnavy}\textbf{CampusBot --- Plan de travail}\\[0.3em]
+\large\color{campusred}Répartition des tâches et critères d'acceptation}
+\author{Mohamed Laaribi \and Achraf Elmzougui \and Hiba Sarhri \and Naita Arrgaibi}
+\date{Projet de Web sémantique}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Vue d'ensemble}
+
+CampusBot associe une sélection sémantique de lieux (RDF/SPARQL) à un calcul
+d'itinéraire (Dijkstra) sur un réseau piéton pondéré. Ce document fixe la
+répartition du travail, l'ordre des dépendances et les critères permettant de
+considérer chaque lot comme terminé.
+
+La charge est répartie de manière à confier à \member{Naita Arrgaibi} le lot le
+plus lourd et le plus long, conformément à sa demande~: le moteur de routage et
+la chaîne de génération statique.
+
+\section{Répartition par membre}
+
+\begin{tabularx}{\textwidth}{L{3.4cm} C{1.6cm} X}
+\toprule
+\textbf{Membre} & \textbf{Part} & \textbf{Lot principal} \\
+\midrule
+\member{Naita Arrgaibi} & \share{\textasciitilde35\%} &
+Moteur de routage (Dijkstra), couche de calcul locale, générateur de pages. \\
+\member{Achraf Elmzougui} & \share{\textasciitilde25\%} &
+Ontologie, données RDF, requêtes SPARQL pour les onze besoins. \\
+\member{Mohamed Laaribi} & \share{\textasciitilde20\%} &
+Modèle de carte (\texttt{carte.json}), squelette du dépôt, contrat d'API. \\
+\member{Hiba Sarhri} & \share{\textasciitilde20\%} &
+Interface, sélection des variantes hébergées, scénarios de démonstration. \\
+\bottomrule
+\end{tabularx}
+
+\section{Détail des lots}
+
+\subsection{Naita Arrgaibi --- moteur de routage et génération (lot le plus lourd)}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item Construire le graphe des passages depuis \texttt{data/carte.json}~:
+        arêtes bidirectionnelles, poids en mètres.
+  \item Implémenter Dijkstra avec exclusion des passages fermés, arrêt au
+        premier candidat extrait à distance minimale, mémorisation des
+        prédécesseurs et reconstruction du chemin.
+  \item Produire la réponse complète~: candidats, destination, suite des
+        lieux, distance, justification.
+  \item Implémenter la couche de calcul locale \texttt{/api/itineraire}~:
+        lecture de la requête, chargement RDFLib, position du robot, ajustements
+        de scénario.
+  \item Implémenter \texttt{generer\_pages.py}~: précalcul des candidats et des
+        chemins pour toutes les variantes, écriture dans \texttt{docs/index.html}.
+  \item Écrire les tests unitaires du routage~: passage fermé, aucun candidat,
+        égalité de distances, départ isolé.
+  \item Rédiger le contenu des diapositives~6 et 7 (Dijkstra, local
+        \emph{vs} Pages).
+\end{itemize}
+
+\noindent\textbf{Critères d'acceptation.}
+Depuis Accueil avec « Laboratoire avec imprimante », le moteur renvoie LabA à
+27~m~; la fermeture du passage direct donne 39~m via la bibliothèque~; le
+retrait du fait imprimante renvoie une liste vide. Les tests unitaires passent
+et la version Pages produit exactement les mêmes réponses que le serveur local.
+
+\subsection{Achraf Elmzougui --- ontologie, données et SPARQL}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item Rédiger \texttt{data/ontologie.ttl}~: classes, propriétés, vocabulaire.
+  \item Rédiger \texttt{data/campus.ttl}~: 24 lieux, équipements, départements,
+        services.
+  \item Écrire les requêtes SPARQL couvrant les onze besoins.
+  \item Brancher l'exécution des requêtes via RDFLib pour la sélection des
+        candidats.
+  \item Tester les résultats~: LabA seul pour la demande précise, liste vide
+        après retrait de l'imprimante, deux candidats pour « Prendre un repas ».
+  \item Rédiger le contenu des diapositives~4 et 5 (RDF, SPARQL).
+\end{itemize}
+
+\noindent\textbf{Critères d'acceptation.}
+Les onze requêtes s'exécutent sans erreur sur le graphe~; la requête
+« laboratoire informatique avec imprimante » ne retourne que LabA~; la requête
+« repas » retourne le restaurant et le café.
+
+\subsection{Mohamed Laaribi --- modèle de carte et squelette du projet}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item Définir \texttt{data/carte.json}~: coordonnées des 24 points et des
+        32 passages avec leurs distances.
+  \item Vérifier la fidélité au schéma de la diapositive~3 (24 lieux,
+        32 liaisons, bidirectionnelles).
+  \item Mettre en place le squelette du dépôt~: arborescence,
+        \texttt{exigences.txt}, point d'entrée \texttt{campusbot.py},
+        \texttt{.gitignore}.
+  \item Fixer le contrat d'API entre l'interface et le serveur (forme de la
+        requête et de la réponse de \texttt{/api/itineraire}).
+  \item Rédiger le contenu des diapositives~1 à 3.
+\end{itemize}
+
+\noindent\textbf{Critères d'acceptation.}
+\texttt{carte.json} contient exactement 24 sommets et 32 arêtes pondérées
+dont 19 passages réels (source \emph{routed}) et 13 passages estimés
+(source \emph{estimated})~; 20 nœuds sont reliés et 4 restent à mesurer
+(\texttt{distance\_source: none})~; le contrat d'API est écrit et validé par
+Naita et Hiba~; le serveur répond sur \texttt{http://127.0.0.1:8000} et
+sert \texttt{/api/carte}.
+
+\subsection{Hiba Sarhri --- interface et démonstration}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item Construire l'interface~: rendu de la carte, sélecteur des onze besoins,
+        cases de conditions (fermer un passage, retirer l'imprimante), bouton
+        « Voir le trajet », animation du parcours.
+  \item Implémenter la sélection de variante côté navigateur pour la version
+        GitHub Pages.
+  \item Mettre au point les scénarios de démonstration~: 27~m $\rightarrow$
+        39~m $\rightarrow$ aucun lieu~; 35~m \emph{vs} 19~m pour « Prendre un
+        repas ».
+  \item Rédiger le contenu des diapositives~8 à 10.
+\end{itemize}
+
+\noindent\textbf{Critères d'acceptation.}
+Les trois scénarios de la diapositive~8 se reproduisent à l'identique dans
+l'interface locale et dans la version hébergée~; le changement de départ pour
+« Prendre un repas » fait bien passer la destination du restaurant au café.
+
+\section{Ordre des dépendances}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.1cm and 1.4cm,
+  box/.style={draw=campusnavy,fill=campuslight,rounded corners=3pt,
+              align=center,font=\small,inner sep=6pt,minimum width=4.6cm},
+  arr/.style={-{Latex[length=2.5mm]},thick,color=campusred}
+]
+  \node[box] (m) {\member{Mohamed}\\Carte, contrat d'API, squelette};
+  \node[box,below left=1.1cm and 0.4cm of m] (a) {\member{Achraf}\\Ontologie, données, SPARQL};
+  \node[box,below right=1.1cm and 0.4cm of m] (n) {\member{Naita}\\Dijkstra, serveur, générateur};
+  \node[box,below=2.1cm of m] (h) {\member{Hiba}\\Interface, variantes, démo};
+
+  \draw[arr] (m) -- (a);
+  \draw[arr] (m) -- (n);
+  \draw[arr] (a) -- (n);
+  \draw[arr] (n) -- (h);
+  \draw[arr] (a) -- (h);
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
+  \item Mohamed débloque l'équipe en premier (données et contrat).
+  \item Achraf et Naita avancent en parallèle~; Naita peut travailler sur un
+        bouchon de la sortie des candidats.
+  \item Hiba développe l'interface contre le contrat d'API et un JSON bouchon,
+        puis intègre le moteur de Naita.
+\end{itemize}
+
+\section{Synthèse des charges}
+
+\begin{tabularx}{\textwidth}{L{3.6cm} C{1.8cm} X}
+\toprule
+\textbf{Membre} & \textbf{Charge} & \textbf{Risque principal} \\
+\midrule
+\member{Naita Arrgaibi} & \share{\textasciitilde35\%} &
+Correction de Dijkstra et synchronisation des deux modes d'exécution. \\
+\member{Achraf Elmzougui} & \share{\textasciitilde25\%} &
+Couverture propre des onze besoins par SPARQL. \\
+\member{Mohamed Laaribi} & \share{\textasciitilde20\%} &
+Fidélité du graphe au schéma 24~lieux~/~32~passages. \\
+\member{Hiba Sarhri} & \share{\textasciitilde20\%} &
+Cohérence entre l'interface et les variantes générées. \\
+\bottomrule
+\end{tabularx}
+
+\section{Intégration et publication}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item Chaque membre travaille sur sa branche personnelle
+        (\texttt{mohamed-laaribi}, \texttt{achraf-elmzougui},
+        \texttt{hiba-sarhri}, \texttt{naita-arrgaibi}).
+  \item Après modification~: \texttt{python -m unittest -v} puis
+        \texttt{python generer\_pages.py} si les données, la logique ou
+        l'interface changent.
+  \item \texttt{git add} des seuls fichiers concernés, commit descriptif,
+        \texttt{git push} sur la branche.
+  \item Pull request vers \texttt{main} avec description de la modification et
+        des tests exécutés.
+\end{enumerate}
+
+\end{document}
