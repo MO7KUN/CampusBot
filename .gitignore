@@ -1,3 +1,9 @@
 .venv/
 __pycache__/
 *.pyc
+# LaTeX
+Repport/*.aux
+Repport/*.log
+Repport/*.out
+Repport/*.toc
+Repport/*.synctex.gz
