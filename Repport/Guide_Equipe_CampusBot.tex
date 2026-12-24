@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{listings}
+
+\definecolor{campusred}{HTML}{8B2E3F}
+\definecolor{campusnavy}{HTML}{1F2A44}
+\definecolor{campuslight}{HTML}{F4E6E9}
+\definecolor{codegray}{HTML}{F5F5F5}
+\definecolor{codeborder}{HTML}{CCCCCC}
+
+\titleformat{\section}{\Large\bfseries\color{campusnavy}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\large\bfseries\color{campusred}}{\thesubsection}{0.6em}{}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{campusnavy}CampusBot --- Guide de contribution}
+\fancyhead[R]{\small\color{campusnavy}Projet de Web sémantique}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  rulecolor=\color{codeborder},
+  breaklines=true,
+  showstringspaces=false,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=0.5cm,
+  xrightmargin=0.5cm
+}
+
+\newcommand{\member}[1]{\textbf{\color{campusnavy}#1}}
+
+\title{\vspace{-1.2cm}\color{campusnavy}\textbf{CampusBot --- Guide de contribution}\\[0.3em]
+\large\color{campusred}Premiers pas, branches personnelles et workflow Git}
+\author{Mohamed Laaribi \and Achraf Elmzougui \and Hiba Sarhri \and Naita Arrgaibi}
+\date{Projet de Web sémantique}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\section{Vue d'ensemble}
+
+Ce guide explique comment récupérer le dépôt \texttt{CampusBot}, travailler sur
+sa branche personnelle et envoyer ses modifications sur GitHub.
+
+\begin{itemize}[leftmargin=1.4em]
+  \item \textbf{Dépôt :} \url{https://github.com/mo7kun/CampusBot}
+  \item \textbf{Branche principale :} \texttt{main}
+  \item \textbf{Branches personnelles :} \texttt{mohamed-laaribi},
+        \texttt{achraf-elmzougui}, \texttt{hiba-sarhri},
+        \texttt{naita-arrgaibi}
+\end{itemize}
+
+\section{Première installation (une seule fois)}
+
+Ouvrez un terminal dans le dossier où vous souhaitez télécharger le projet.
+
+\subsection{Cloner le dépôt}
+\begin{lstlisting}[language=bash]
+git clone https://github.com/mo7kun/CampusBot.git
+cd CampusBot
+\end{lstlisting}
+
+\subsection{Configurer Git (si ce n'est pas déjà fait)}
+\begin{lstlisting}[language=bash]
+git config --global user.name "Votre Nom"
+git config --global user.email "votre.email@exemple.com"
+\end{lstlisting}
+
+\subsection{Créer votre branche personnelle}
+
+Chaque membre travaille sur sa propre branche. Remplacez
+\texttt{<votre-branche>} par votre identifiant :
+
+\begin{center}
+\begin{tabularx}{0.8\textwidth}{L{3.6cm} L{4.2cm}}
+\toprule
+\textbf{Membre} & \textbf{Branche} \\
+\midrule
+Mohamed Laaribi & \texttt{mohamed-laaribi} \\
+Achraf Elmzougui & \texttt{achraf-elmzougui} \\
+Hiba Sarhri & \texttt{hiba-sarhri} \\
+Naita Arrgaibi & \texttt{naita-arrgaibi} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{lstlisting}[language=bash]
+git switch main
+git pull --ff-only origin main
+git switch -c <votre-branche>
+git push -u origin <votre-branche>
+\end{lstlisting}
+
+\noindent La commande \texttt{push -u} crée la branche sur GitHub et la lie à
+votre dossier local.
+
+\section{Lancer le projet en local}
+
+Avant de coder, assurez-vous que le projet tourne sur votre machine.
+
+\begin{lstlisting}[language=bash]
+# Creer l'environnement virtuel (une seule fois)
+python3 -m venv .venv
+
+# Activer l'environnement (a faire a chaque fois)
+source .venv/bin/activate
+
+# Installer les dependances
+python -m pip install -r exigences.txt
+
+# Lancer le serveur
+python campusbot.py
+\end{lstlisting}
+
+Le serveur répond sur \url{http://127.0.0.1:8000}. Pour l'arrêter, utilisez
+\texttt{Ctrl+C}.
+
+\section{Reprendre le travail}
+
+Chaque fois que vous reprenez le travail, vérifiez votre branche et mettez-vous
+à jour par rapport à \texttt{main}.
+
+\begin{lstlisting}[language=bash]
+# 1. Se placer sur votre branche
+git switch <votre-branche>
+
+# 2. Verifier que c'est bien la bonne
+git branch --show-current
+
+# 3. Recuperer les dernieres modifications de main
+git pull origin main
+\end{lstlisting}
+
+\section{Enregistrer et envoyer vos modifications}
+
+Voici la boucle à suivre pour chaque tâche terminée.
+
+\subsection{Vérifier ce que vous avez modifié}
+\begin{lstlisting}[language=bash]
+git status
+git diff --stat
+\end{lstlisting}
+
+\subsection{Ajouter uniquement vos fichiers}
+
+Évitez \texttt{git add .} sans vérifier, pour ne pas ajouter de fichiers
+inutiles.
+
+\begin{lstlisting}[language=bash]
+git add chemin/vers/fichier1 chemin/vers/fichier2
+\end{lstlisting}
+
+\subsection{Faire un commit avec un message clair}
+\begin{lstlisting}[language=bash]
+git commit -m "Description courte de ce que vous avez fait"
+\end{lstlisting}
+
+\noindent Exemples de bons messages :
+\begin{itemize}[leftmargin=1.4em]
+  \item \texttt{Ajouter ontologie RDF et donnees campus}
+  \item \texttt{Implementer Dijkstra dans campusbot.py}
+  \item \texttt{Creer interface carte dans web/}
+\end{itemize}
+
+\subsection{Envoyer sur GitHub}
+\begin{lstlisting}[language=bash]
+git push
+\end{lstlisting}
+
+\noindent Si c'est la première fois sur cette branche, utilisez plutôt
+\texttt{git push -u origin <votre-branche>}.
+
+\section{Règles importantes pour l'équipe}
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Ne jamais pousser directement sur \texttt{main}.} Tout le
+        monde travaille sur sa branche.
+  \item \textbf{Ne pas modifier les fichiers des autres} sans coordination
+        (ex.~: Hiba ne modifie pas \texttt{carte.json}, Mohamed ne modifie pas
+        \texttt{app.js}).
+  \item \textbf{Toujours tester avant de commit} :
+        \texttt{python3 tests/test\_carte.py}.
+  \item \textbf{Fichiers générés :} les fichiers de compilation LaTeX
+        (\texttt{.aux}, \texttt{.log}) sont ignorés par \texttt{.gitignore}.
+        Ne les committez pas.
+  \item \textbf{Si un push est refusé} parce que \texttt{main} a avancé :
+\end{enumerate}
+
+\begin{lstlisting}[language=bash]
+git pull --rebase origin main
+git push
+\end{lstlisting}
+
+\section{Quand votre partie est prête}
+
+Une fois votre travail terminé et testé, ouvrez une Pull Request sur GitHub :
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item Allez sur \url{https://github.com/mo7kun/CampusBot}.
+  \item Cliquez sur \textbf{Pull requests} $\rightarrow$ \textbf{New pull request}.
+  \item \textbf{base :} \texttt{main} \quad\textbar\quad \textbf{compare :} \texttt{<votre-branche>}.
+  \item Expliquez ce que vous avez fait et cochez les tests effectués.
+  \item Mohamed validera et fusionnera dans \texttt{main}.
+\end{enumerate}
+
+\end{document}
