@@ -1,9 +1,37 @@
 <!doctype html>
 <html lang="fr">
-<head><meta charset="utf-8"><title>CampusBot</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CampusBot — Carte Ibn Tofail</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
 <body>
-  <h1>CampusBot — en construction</h1>
-  <p>Le serveur repond. L'interface sera ajoutee par Hiba.</p>
-  <a href="/api/carte">/api/carte</a>
+<header>
+  <h1>CampusBot — Carte interactive Ibn Tofail</h1>
+</header>
+<main>
+  <aside>
+    <label>Départ (cliquer sur un point de la carte)</label>
+    <div id="depart-display" style="padding:.5rem;background:#f4e6e9;border-radius:6px;font-weight:600;">Aucun sélectionné</div>
+
+    <label for="besoin">Besoin</label>
+    <select id="besoin"></select>
+
+    <label>Passages fermés (cliquer sur une liaison)</label>
+    <div id="closed-list" style="font-size:.85rem;margin-top:.25rem;">Aucun</div>
+
+    <button id="btn-go" disabled>Voir le trajet</button>
+    <button id="btn-reset">Réinitialiser</button>
+
+    <div id="result"></div>
+  </aside>
+  <section id="map-wrap">
+    <div id="map"></div>
+  </section>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
