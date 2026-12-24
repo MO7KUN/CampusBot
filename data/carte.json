@@ -12,8 +12,8 @@
       "nom": "Universite Ibn Tofail (reference)",
       "x": 0,
       "y": 3,
-      "lat": 34.2457,
-      "lon": -6.5888
+      "lat": 34.24573,
+      "lon": -6.58878
     },
     {
       "id": "doctorat",
@@ -28,8 +28,8 @@
       "nom": "Administration ENSA",
       "x": 2,
       "y": 3,
-      "lat": 34.2472,
-      "lon": -6.5872
+      "lat": 34.24758,
+      "lon": -6.58408
     },
     {
       "id": "fshs",
@@ -44,24 +44,24 @@
       "nom": "Faculte des Lettres et Sciences Humaines",
       "x": 4,
       "y": 3,
-      "lat": 34.2472,
-      "lon": -6.5848
+      "lat": 34.2445,
+      "lon": -6.58393
     },
     {
       "id": "lab_langues",
       "nom": "Laboratoire Langue et Societe",
       "x": 5,
       "y": 3,
-      "lat": 34.2468,
-      "lon": -6.5838
+      "lat": 34.2448,
+      "lon": -6.5843
     },
     {
       "id": "lab_litterature",
       "nom": "Laboratoire Litterature, Arts et Ingenierie Pedagogique",
       "x": 5,
       "y": 2,
-      "lat": 34.2462,
-      "lon": -6.584
+      "lat": 34.2452,
+      "lon": -6.5847
     },
     {
       "id": "presidence",
@@ -69,62 +69,62 @@
       "x": 4,
       "y": 2,
       "lat": 34.2458,
-      "lon": -6.585
+      "lon": -6.5852
     },
     {
       "id": "amphi_rouge",
       "nom": "Amphitheatre Rouge",
       "x": 3,
       "y": 2,
-      "lat": 34.2452,
-      "lon": -6.5858
+      "lat": 34.2422,
+      "lon": -6.5841
     },
     {
       "id": "sciences",
       "nom": "Faculte des Sciences",
       "x": 2,
       "y": 2,
-      "lat": 34.2448,
-      "lon": -6.5868
+      "lat": 34.2469,
+      "lon": -6.58744
     },
     {
       "id": "chimie",
       "nom": "Ecole Nationale Superieure de Chimie",
       "x": 1,
       "y": 2,
-      "lat": 34.2445,
-      "lon": -6.588
+      "lat": 34.2465,
+      "lon": -6.5892
     },
     {
       "id": "formation_continue",
       "nom": "Centre de Formation Continue et de Conferences",
       "x": 0,
       "y": 2,
-      "lat": 34.2448,
-      "lon": -6.5892
+      "lat": 34.2477,
+      "lon": -6.5888
     },
     {
       "id": "bibliotheque",
       "nom": "Bibliotheque Universitaire Centrale",
       "x": 0,
       "y": 1,
-      "lat": 34.244,
-      "lon": -6.5895
+      "lat": 34.24493,
+      "lon": -6.58917
     },
     {
       "id": "esef",
       "nom": "Ecole Superieure d'Education et de Formation",
       "x": 1,
       "y": 1,
-      "lat": 34.2435,
-      "lon": -6.5888
+      "lat": 34.2426,
+      "lon": -6.5915
     },
     {
       "id": "terrains_sport",
       "nom": "Terrains de Sport Exterieurs",
       "x": 2,
       "y": 1,
-      "lat": 34.243,
+      "lat": 34.242,
       "lon": -6.5878
     },
     {
@@ -132,8 +132,8 @@
       "nom": "Centre de Vie Etudiante",
       "x": 3,
       "y": 1,
-      "lat": 34.2428,
-      "lon": -6.5865
+      "lat": 34.2435,
+      "lon": -6.586
     },
     {
       "id": "metiers_sport",
@@ -141,23 +141,23 @@
       "x": 4,
       "y": 1,
       "lat": 34.2425,
-      "lon": -6.5852
+      "lon": -6.5848
     },
     {
       "id": "fsjp",
       "nom": "Faculte des Sciences Juridiques et Politiques",
       "x": 5,
       "y": 1,
-      "lat": 34.2422,
-      "lon": -6.584
+      "lat": 34.24355,
+      "lon": -6.59533
     },
     {
       "id": "amphi_c",
       "nom": "Amphitheatre C",
       "x": 5,
       "y": 0,
-      "lat": 34.2418,
-      "lon": -6.583
+      "lat": 34.2428,
+      "lon": -6.595
     },
     {
       "id": "complexe_sport",
@@ -165,7 +165,7 @@
       "x": 4,
       "y": 0,
       "lat": 34.2415,
-      "lon": -6.5842
+      "lon": -6.5935
     },
     {
       "id": "feg",
@@ -173,8 +173,8 @@
       "x": 1,
       "y": 0,
       "distance_source": "none",
-      "lat": 34.2468,
-      "lon": -6.59
+      "lat": 34.24424,
+      "lon": -6.59032
     },
     {
       "id": "encg",
@@ -182,8 +182,8 @@
       "x": 2,
       "y": 0,
       "distance_source": "none",
-      "lat": 34.2455,
-      "lon": -6.5908
+      "lat": 34.245,
+      "lon": -6.5915
     },
     {
       "id": "est",
@@ -191,8 +191,8 @@
       "x": 3,
       "y": 0,
       "distance_source": "none",
-      "lat": 34.2445,
-      "lon": -6.5912
+      "lat": 34.246,
+      "lon": -6.5925
     },
     {
       "id": "fmpd",
@@ -200,8 +200,8 @@
       "x": 0,
       "y": 0,
       "distance_source": "none",
-      "lat": 34.2435,
-      "lon": -6.5918
+      "lat": 34.243,
+      "lon": -6.593
     }
   ],
   "passages": [
