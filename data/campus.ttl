@@ -1,0 +1,105 @@
+@prefix : <https://exemple.org/campus/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# ==========================================
+# Departements
+# ==========================================
+:DepartementInformatique a :Departement ;
+    rdfs:label "Departement Informatique"@fr .
+
+:DepartementSciences a :Departement ;
+    rdfs:label "Departement des Sciences"@fr .
+
+# ==========================================
+# Equipements
+# ==========================================
+:Imprimante1 a :Imprimante ;
+    rdfs:label "Imprimante 1"@fr .
+
+# ==========================================
+# Laboratoires (info + imprimante)
+# ==========================================
+:sciences a :Laboratoire ;
+    rdfs:label "Faculte des Sciences"@fr ;
+    :appartientA :DepartementInformatique ;
+    :contient :Imprimante1 .
+
+:chimie a :Laboratoire ;
+    rdfs:label "Ecole Nationale Superieure de Chimie"@fr ;
+    :appartientA :DepartementInformatique .
+
+# ==========================================
+# Lieux + Services (couvre les 11 besoins)
+# ==========================================
+:universite a :Lieu ;
+    rdfs:label "Universite Ibn Tofail (reference)"@fr ;
+    :proposeService :Transport .
+
+:doctorat a :Lieu ;
+    rdfs:label "Centre d'Etudes Doctorales"@fr ;
+    :proposeService :Scolarite .
+
+:ensa_admin a :Lieu ;
+    rdfs:label "Administration ENSA"@fr ;
+    :proposeService :Scolarite .
+
+:fshs a :Lieu ;
+    rdfs:label "Faculte des Sciences Humaines et Sociales"@fr ;
+    :proposeService :Scolarite .
+
+:lettres a :Lieu ;
+    rdfs:label "Faculte des Lettres et Sciences Humaines"@fr ;
+    :proposeService :Scolarite .
+
+:lab_langues a :Lieu ;
+    rdfs:label "Laboratoire Langue et Societe"@fr ;
+    :proposeService :Revision .
+
+:lab_litterature a :Lieu ;
+    rdfs:label "Laboratoire Litterature, Arts et Ingenierie Pedagogique"@fr ;
+    :proposeService :Revision .
+
+:presidence a :Lieu ;
+    rdfs:label "Presidence de l'Universite"@fr .
+
+:amphi_rouge a :Lieu ;
+    rdfs:label "Amphitheatre Rouge"@fr ;
+    :proposeService :Conference .
+
+:formation_continue a :Lieu ;
+    rdfs:label "Centre de Formation Continue et de Conferences"@fr ;
+    :proposeService :Conference .
+
+:bibliotheque a :Lieu ;
+    rdfs:label "Bibliotheque Universitaire Centrale"@fr ;
+    :proposeService :Revision .
+
+:esef a :Lieu ;
+    rdfs:label "Ecole Superieure d'Education et de Formation"@fr ;
+    :proposeService :Scolarite .
+
+:terrains_sport a :Lieu ;
+    rdfs:label "Terrains de Sport Exterieurs"@fr ;
+    :proposeService :Sport .
+
+:vie_etudiante a :Lieu ;
+    rdfs:label "Centre de Vie Etudiante"@fr ;
+    :proposeService :Repas ;
+    :proposeService :Logement ;
+    :proposeService :Soins .
+
+:metiers_sport a :Lieu ;
+    rdfs:label "Institut des Metiers du Sport"@fr ;
+    :proposeService :Sport .
+
+:fsjp a :Lieu ;
+    rdfs:label "Faculte des Sciences Juridiques et Politiques"@fr ;
+    :proposeService :Scolarite .
+
+:amphi_c a :Lieu ;
+    rdfs:label "Amphitheatre C"@fr ;
+    :proposeService :Conference .
+
+:complexe_sport a :Lieu ;
+    rdfs:label "Complexe Sportif"@fr ;
+    :proposeService :Sport .
