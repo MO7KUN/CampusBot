@@ -1,0 +1,25 @@
+@prefix : <https://exemple.org/campus/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:Lieu a owl:Class ; rdfs:label "Lieu"@fr .
+:Laboratoire a owl:Class ; rdfs:subClassOf :Lieu ; rdfs:label "Laboratoire"@fr .
+:Equipement a owl:Class ; rdfs:label "Equipement"@fr .
+:Imprimante a owl:Class ; rdfs:subClassOf :Equipement ; rdfs:label "Imprimante"@fr .
+:Departement a owl:Class ; rdfs:label "Departement"@fr .
+:Service a owl:Class ; rdfs:label "Service"@fr .
+
+:Repas a owl:Class ; rdfs:subClassOf :Service .
+:Soins a owl:Class ; rdfs:subClassOf :Service .
+:Sport a owl:Class ; rdfs:subClassOf :Service .
+:Transport a owl:Class ; rdfs:subClassOf :Service .
+:Logement a owl:Class ; rdfs:subClassOf :Service .
+:Scolarite a owl:Class ; rdfs:subClassOf :Service .
+:Revision a owl:Class ; rdfs:subClassOf :Service .
+:Conference a owl:Class ; rdfs:subClassOf :Service .
+
+:contient a owl:ObjectProperty ; rdfs:domain :Lieu ; rdfs:range :Equipement .
+:appartientA a owl:ObjectProperty ; rdfs:domain :Laboratoire ; rdfs:range :Departement .
+:proposeService a owl:ObjectProperty ; rdfs:domain :Lieu ; rdfs:range :Service .
