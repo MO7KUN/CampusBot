@@ -16,6 +16,7 @@ const BESOINS = [
 let carte, map, closed = new Set(), depart = null;
 let edgeLayers = {}, nodeLayers = {};
 let besoinSel, resultBox, departDisplay, btnGo;
+const IS_STATIC = Boolean(window.__VARIANTS__);
 
 const icons = {
   default: L.divIcon({ className: "node-icon", iconSize: [14,14] }),
@@ -24,7 +25,11 @@ const icons = {
 };
 
 async function init() {
-  carte = await (await fetch("/api/carte")).json();
+  if (IS_STATIC) {
+    carte = window.__CARTE__;
+  } else {
+    carte = await (await fetch("/api/carte")).json();
+  }
 
   besoinSel = document.getElementById("besoin");
   resultBox = document.getElementById("result");
@@ -112,12 +117,27 @@ async function go() {
   if (!depart) { alert("Cliquez d'abord sur un point de la carte pour choisir le départ."); return; }
   const besoin = besoinSel.value;
 
-  const r = await fetch("/api/itineraire", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ depart, besoin, passages_fermes: [...closed] })
-  });
-  const resp = await r.json();
+  let resp;
+  if (IS_STATIC) {
+    // Lookup in precomputed variants
+    const sortedClosed = [...closed].sort().join(",");
+    resp = window.__VARIANTS__.find(x =>
+      x.depart === depart &&
+      x.besoin === besoin &&
+      [...x.fermes].sort().join(",") === sortedClosed
+    );
+    if (!resp) {
+      // Fallback if no variant matches exactly (e.g. closed passage not in variant)
+      resp = { destination: null, etapes: [], distance: null, justification: "Variante non pre-calculee." };
+    }
+  } else {
+    const r = await fetch("/api/itineraire", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ depart, besoin, passages_fermes: [...closed] })
+    });
+    resp = await r.json();
+  }
   showResult(resp);
 }
 
@@ -127,7 +147,7 @@ function showResult(resp) {
     resultBox.classList.add("visible");
     refreshEdges();
     Object.values(nodeLayers).forEach(m => m.setIcon(icons.default));
-    nodeLayers[depart].setIcon(icons.start);
+    if (nodeLayers[depart]) nodeLayers[depart].setIcon(icons.start);
     return;
   }
 
